@@ -25,6 +25,17 @@ export class JsonExtractorService {
     async extractFromAttachments(attachments: EmailAttachment[]): Promise<JsonExtractionResult> {
         const startTime = Date.now();
 
+        // Handle null or undefined attachments
+        if (!attachments || attachments.length === 0) {
+            return {
+                success: false,
+                jsonData: null,
+                source: { type: 'attachment' },
+                error: 'No attachments provided',
+                processingTime: Date.now() - startTime
+            };
+        }
+
         for (const attachment of attachments) {
             try {
                 this.logger.log(`Checking attachment: ${attachment.filename}`);
