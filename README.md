@@ -1,4 +1,4 @@
-# DesignLi - Monorepo
+# DesignLi
 
 This repository contains two NestJS projects demonstrating different levels of complexity and functionality.
 
