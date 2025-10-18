@@ -1,0 +1,20 @@
+Return-Path: <sender@example.com>
+Received: from mail.example.com (mail.example.com [192.168.1.1])
+	by mx.example.com with ESMTP id 12347
+	for <recipient@example.com>; Thu, 17 Oct 2025 01:00:00 +0000
+Message-ID: <test125@example.com>
+From: Test Sender <sender@example.com>
+To: Test Recipient <recipient@example.com>
+Subject: Test Email with Direct JSON Link
+Date: Thu, 17 Oct 2025 01:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html>
+<body>
+<p>Hello,</p>
+<p>Please find the JSON data at the following link:</p>
+<p><a href="https://jsonplaceholder.typicode.com/users/1">Click here to download user JSON data</a></p>
+<p>Best regards,<br>Test Sender</p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+Return-Path: <sender@example.com>
+Received: from mail.example.com (mail.example.com [192.168.1.1])
+	by mx.example.com with ESMTP id 12345
+	for <recipient@example.com>; Thu, 17 Oct 2025 01:00:00 +0000
+Message-ID: <test123@example.com>
+From: Test Sender <sender@example.com>
+To: Test Recipient <recipient@example.com>
+Subject: Test Email with JSON Attachment
+Date: Thu, 17 Oct 2025 01:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="boundary123"
+
+--boundary123
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+This is a test email with a JSON file attached. The JSON contains sample data that should be extracted by the email parser.
+
+Best regards,
+Test Sender
+
+--boundary123
+Content-Type: application/json; name="data.json"
+Content-Disposition: attachment; filename="data.json"
+Content-Transfer-Encoding: base64
+
+ewogICJ1c2VySWQiOiAxMjM0NSwKICAibmFtZSI6ICJKb2huIERvZSIsCiAgImVtYWlsIjogImpvaG5AZXhhbXBsZS5jb20iLAogICJhZ2UiOiAzMCwKICAiYWRkcmVzcyI6IHsKICAgICJzdHJlZXQiOiAiMTIzIE1haW4gU3QiLAogICAgImNpdHkiOiAiTmV3IFlvcmsiLAogICAgImNvdW50cnkiOiAiVVNBIgogIH0sCiAgIm1ldGFkYXRhIjogewogICAgInRpbWVzdGFtcCI6ICIyMDIzLTEwLTE3VDAxOjAwOjAwWiIsCiAgICAic291cmNlIjogImVtYWlsLXBhcnNlci10ZXN0IgogIH0KfQ==
+
+--boundary123--

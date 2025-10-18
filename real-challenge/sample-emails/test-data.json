@@ -1,0 +1,21 @@
+{
+    "userId": 12345,
+    "name": "Tu Nombre",
+    "email": "tu@email.com",
+    "age": 30,
+    "address": {
+        "street": "123 Main St",
+        "city": "Tu Ciudad",
+        "country": "Tu País"
+    },
+    "metadata": {
+        "timestamp": "2025-10-17T07:00:00Z",
+        "source": "real-challenge-test",
+        "description": "Datos de prueba para el Real Challenge"
+    },
+    "preferences": {
+        "language": "es",
+        "timezone": "America/Mexico_City",
+        "notifications": true
+    }
+}

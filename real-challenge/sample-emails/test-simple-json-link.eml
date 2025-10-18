@@ -1,0 +1,20 @@
+Return-Path: <sender@example.com>
+Received: from mail.example.com (mail.example.com [192.168.1.1])
+	by mx.example.com with ESMTP id 12348
+	for <recipient@example.com>; Thu, 17 Oct 2025 01:00:00 +0000
+Message-ID: <test126@example.com>
+From: Test Sender <sender@example.com>
+To: Test Recipient <recipient@example.com>
+Subject: Test Email with Simple JSON Link
+Date: Thu, 17 Oct 2025 01:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Please find the JSON data at this link: https://api.github.com/users/octocat
+
+This is a direct link to JSON data.
+
+Best regards,
+Test Sender

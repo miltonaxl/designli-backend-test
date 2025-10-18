@@ -1,0 +1,24 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { WebScraperService } from '../../../src/services/web-scraper.service';
+
+describe('WebScraperService', () => {
+  let service: WebScraperService;
+
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [WebScraperService],
+    }).compile();
+
+    service = module.get<WebScraperService>(WebScraperService);
+  });
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  describe('Service instantiation', () => {
+    it('should be defined', () => {
+      expect(service).toBeDefined();
+    });
+  });
+});

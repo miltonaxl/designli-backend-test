@@ -1,0 +1,78 @@
+services:
+  # Easy One Service
+  easy-one:
+    build:
+      context: ./easy-one
+      dockerfile: Dockerfile
+    container_name: easy-one
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - API_PREFIX=api
+      - SWAGGER_ENABLED=true
+      - SWAGGER_TITLE=Easy One API
+      - SWAGGER_DESCRIPTION=JSON Mapping API with NestJS
+      - SWAGGER_VERSION=1.0.0
+      - LOG_LEVEL=debug
+      - CORS_ENABLED=true
+      - CORS_ORIGIN=*
+    volumes:
+      - ./easy-one:/app
+      - /app/node_modules
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - designli-network
+
+  # Real Challenge Service
+  real-challenge:
+    build:
+      context: ./real-challenge
+      dockerfile: Dockerfile
+    container_name: real-challenge
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - API_PREFIX=api
+      - SWAGGER_ENABLED=true
+      - SWAGGER_TITLE=Real Challenge API
+      - SWAGGER_DESCRIPTION=Advanced Email Parser API with NestJS
+      - SWAGGER_VERSION=1.0.0
+      - LOG_LEVEL=debug
+      - CORS_ENABLED=true
+      - CORS_ORIGIN=*
+      - MAX_FILE_SIZE=10485760
+      - REQUEST_TIMEOUT=30000
+      - MAX_REDIRECTS=5
+      - USER_AGENT=RealChallenge-EmailParser/1.0
+      - MAX_JSON_SIZE=1048576
+    volumes:
+      - ./real-challenge:/app
+      - /app/node_modules
+      - ./real-challenge/sample-emails:/app/sample-emails
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    networks:
+      - designli-network
+
+networks:
+  designli-network:
+    driver: bridge
+
+volumes:
+  easy-one-node-modules:
+  real-challenge-node-modules:
